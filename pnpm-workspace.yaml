@@ -1,0 +1,7 @@
+# Solo configuración de pnpm 12 (permitir scripts de build de Prisma/esbuild).
+# No define paquetes: este repositorio es un proyecto único, no un monorepo.
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true

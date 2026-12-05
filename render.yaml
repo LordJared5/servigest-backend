@@ -1,0 +1,67 @@
+# ==============================================================================
+# SERVIGEST ECUADOR — API — Blueprint de Render
+# ==============================================================================
+# Repositorio independiente del backend. La base PostgreSQL administrada ya
+# existe (región Virginia) y su cadena externa incluye sslmode=require.
+#
+# NOTA DE SEGURIDAD: la cadena contiene credenciales de demostración. Rotar la
+# contraseña o cambiar DATABASE_URL por `sync: false` antes de publicar.
+# ==============================================================================
+
+services:
+  - type: web
+    name: servigest-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    # La imagen solo trae node_modules, dist y prisma: se invoca el binario de
+    # Prisma directamente, sin pnpm ni workspace root.
+    preDeployCommand: cd /app && ./node_modules/.bin/prisma migrate deploy
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DATABASE_URL
+        value: postgresql://servigest_user:QAmDJIEwPnO5NeLQFvGSt7fcuSXJnHGr@dpg-dc2duu7lk1mc739mdfl0-a.virginia-postgres.render.com/servigest?schema=public&sslmode=require
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ISSUER
+        value: servigest-api
+      - key: JWT_AUDIENCE
+        value: servigest-web
+      - key: ACCESS_TOKEN_TTL
+        value: 15m
+      - key: REFRESH_TOKEN_TTL_DAYS
+        value: "7"
+      - key: CORS_ORIGIN
+        sync: false
+      - key: WEB_URL
+        sync: false
+      - key: APP_TIMEZONE
+        value: America/Guayaquil
+      - key: STORAGE_DRIVER
+        value: local
+      - key: STORAGE_LOCAL_PATH
+        value: /app/storage
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: LOG_RESET_LINK
+        value: "false"
+      - key: LOG_LEVEL
+        value: info
+      - key: LOGIN_RATE_LIMIT_MAX_ATTEMPTS
+        value: "5"
+      - key: LOGIN_RATE_LIMIT_WINDOW_MS
+        value: "900000"
