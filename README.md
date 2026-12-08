@@ -148,7 +148,7 @@ Toda la documentación técnica vive en [`docs/`](docs/README.md):
 | [07 — Runbook](docs/07-runbook.md) | Diagnóstico, reinicio, rollback e incidentes. |
 | [08 — Manual de usuario](docs/08-manual-usuario.md) | Uso por rol y preguntas frecuentes. |
 | [09 — Estándares y flujo de trabajo](docs/09-estandares.md) | Convenciones, carpetas, Git y pruebas. |
-| [10 — Diagramas](docs/10-diagramas.md) | Contexto, componentes, despliegue, secuencia, actividad, casos de uso, ER y clases. |
+| [10 - Diagramas](docs/10-diagramas.md) | Contexto, componentes, despliegue, secuencia, actividad, casos de uso, ER y clases (archivos `.drawio`). |
 | [ADRs](docs/adr/README.md) | Decisiones de arquitectura y por qué se tomaron. |
 
 ---

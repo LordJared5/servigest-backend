@@ -247,7 +247,8 @@ corepack pnpm build
 - Una decisión de arquitectura relevante se registra como ADR en `docs/adr/`.
 - Los cambios operativos actualizan `docs/04`, `05`, `06` o `07` según corresponda.
 - Si cambia una ruta, tabla, transición o topología, actualiza el diagrama correspondiente en
-  [`docs/10-diagramas.md`](10-diagramas.md).
+  [`docs/diagramas/`](diagramas/) y su índice en [`docs/10-diagramas.md`](10-diagramas.md). Los
+  diagramas son archivos `.drawio` editables con draw.io o la extensión Draw.io Integration de VS Code.
 
 ---
 

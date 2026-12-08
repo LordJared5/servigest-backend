@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-08T23:21:22.535Z" agent="ServiGest Docs" version="24.7.17" type="device">
+  <diagram id="07-secuencia-refresh" name="07-secuencia-refresh">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c20" value="Secuencia — Renovación y cierre de sesión" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1110" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="alt" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="460" width="920" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="No existe → 401 REFRESH_INVALIDO" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;fontSize=10;labelBackgroundColor=#ffffff;align=left;verticalAlign=bottom;spacingLeft=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="230" y="500" as="sourcePoint" /><mxPoint x="1150" y="500" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="Revocado (reuso) → revocar todas las sesiones + 401" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;fontSize=10;labelBackgroundColor=#ffffff;align=left;verticalAlign=bottom;spacingLeft=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="230" y="570" as="sourcePoint" /><mxPoint x="1150" y="570" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="Expirado → 401 REFRESH_INVALIDO" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;fontSize=10;labelBackgroundColor=#ffffff;align=left;verticalAlign=bottom;spacingLeft=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="230" y="640" as="sourcePoint" /><mxPoint x="1150" y="640" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e25" value="Vigente: rotar refresh token" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;fontSize=10;labelBackgroundColor=#ffffff;align=left;verticalAlign=bottom;spacingLeft=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="230" y="710" as="sourcePoint" /><mxPoint x="1150" y="710" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e26" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="135" y="130" as="sourcePoint" /><mxPoint x="135" y="1140" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e27" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="325" y="130" as="sourcePoint" /><mxPoint x="325" y="1140" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e28" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="515" y="130" as="sourcePoint" /><mxPoint x="515" y="1140" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e29" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="705" y="130" as="sourcePoint" /><mxPoint x="705" y="1140" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e30" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="895" y="130" as="sourcePoint" /><mxPoint x="895" y="1140" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e31" value="POST /api/auth/refresh con cookie" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="135" y="190" as="sourcePoint" /><mxPoint x="325" y="190" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e32" value="refrescar(rawRefreshToken)" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="325" y="235" as="sourcePoint" /><mxPoint x="515" y="235" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e33" value="buscarTokenRefresco(SHA-256)" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="515" y="280" as="sourcePoint" /><mxPoint x="705" y="280" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e34" value="SELECT refresh_tokens" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="705" y="325" as="sourcePoint" /><mxPoint x="895" y="325" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e35" value="registro" style="html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#666666;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="895" y="370" as="sourcePoint" /><mxPoint x="705" y="370" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e36" value="registro" style="html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#666666;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="705" y="415" as="sourcePoint" /><mxPoint x="515" y="415" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e37" value="revocarTokenRefresco(actual)" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="515" y="750" as="sourcePoint" /><mxPoint x="705" y="750" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e38" value="crearTokenRefresco(nuevo)" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="515" y="790" as="sourcePoint" /><mxPoint x="705" y="790" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e39" value="UPDATE + INSERT" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="705" y="830" as="sourcePoint" /><mxPoint x="895" y="830" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e40" value="nuevo accessToken + refreshToken" style="html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#666666;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="515" y="870" as="sourcePoint" /><mxPoint x="325" y="870" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e41" value="200 + nueva cookie" style="html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#666666;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="325" y="910" as="sourcePoint" /><mxPoint x="135" y="910" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e42" value="POST /api/auth/logout" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="135" y="980" as="sourcePoint" /><mxPoint x="325" y="980" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e43" value="cerrarSesion(rawRefreshToken)" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="325" y="1020" as="sourcePoint" /><mxPoint x="515" y="1020" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e44" value="revocarTokenRefresco" style="html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="515" y="1060" as="sourcePoint" /><mxPoint x="705" y="1060" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="e45" value="204 + cookie expirada" style="html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#666666;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="325" y="1100" as="sourcePoint" /><mxPoint x="135" y="1100" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="c46" value="Frontend Web" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" value="ControladorAuth" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="250" y="80" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" value="ServicioAutenticacion" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="440" y="80" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" value="RepoAutenticacion" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="630" y="80" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" value="PostgreSQL" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="80" width="150" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

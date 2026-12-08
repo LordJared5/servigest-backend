@@ -19,7 +19,7 @@ usuario** del backend.
 | [07 — Runbook](07-runbook.md) | Diagnóstico de fallos, reinicio, rollback e incidentes. | Soporte / DevOps |
 | [08 — Manual de usuario](08-manual-usuario.md) | Uso por rol y preguntas frecuentes. | Usuarios / soporte |
 | [09 — Estándares y flujo de trabajo](09-estandares.md) | Convenciones, estructura, Git y pruebas. | Contribuidores |
-| [10 — Diagramas](10-diagramas.md) | Contexto, componentes, despliegue, secuencia, actividad, casos de uso, ER y clases (Mermaid). | Todo el equipo |
+| [10 — Diagramas](10-diagramas.md) | Contexto, componentes, despliegue, secuencia, actividad, casos de uso, ER y clases (archivos `.drawio`). | Todo el equipo |
 | [ADR](adr/README.md) | Registro de decisiones de arquitectura. | Equipo técnico |
 
 ### Introducción rápida
