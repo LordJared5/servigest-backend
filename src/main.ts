@@ -16,7 +16,7 @@ import { crearAplicacion } from './app';
 /**
  * Valor port utilizado en main.
  */
-const port = process.env.PORT || 3000;
+const port = Number(process.env.PORT) || 3000;
 /**
  * Valor app utilizado en main.
  */
@@ -25,7 +25,7 @@ const port = process.env.PORT || 3000;
  */
 const app = crearAplicacion();
 
-app.listen(port, () => {
+app.listen(port, '0.0.0.0', () => {
   console.log(`[ServiGest API] Servidor ejecutándose en http://localhost:${port}`);
   console.log(`[ServiGest API] Entorno: ${process.env.NODE_ENV || 'development'}`);
 });

@@ -58,9 +58,26 @@ corepack pnpm build
 ## Despliegue en Render
 
 Importar `render.yaml` como Blueprint. El servicio `servigest-api` usa
-`Dockerfile` en la raíz, ejecuta `prisma migrate deploy` antes de arrancar y
-expone `/api/health`. Completar `CORS_ORIGIN` y `WEB_URL` con la URL de Vercel
-del repositorio `servigest-web`. Verificación posterior:
+`Dockerfile` en la raíz, aplica `prisma migrate deploy` al arrancar
+(`docker-entrypoint.sh`, válido también para el plan Free) y expone
+`/api/health`.
+
+Variables a completar en Render (Dashboard → Environment):
+
+- `DATABASE_URL`: cadena **Session pooler** de Supabase (puerto 5432, IPv4).
+  Render no soporta IPv6, por lo que `db.<ref>.supabase.co` no funciona. Ejemplo:
+  `postgresql://postgres.<ref>:<clave>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require`
+  (codificar caracteres especiales: `@` → `%40`, `#` → `%23`, etc.).
+- `CORS_ORIGIN`: origen exacto del frontend, sin barra final
+  (`https://servigest-frontend.vercel.app`).
+- `WEB_URL`: misma URL, sin barra final (se usa en los enlaces de correo).
+- `COOKIE_SAMESITE=none`: Vercel y Render son dominios distintos; en
+  producción ya es el valor por defecto.
+
+En Vercel, definir `VITE_API_URL=https://servigest-api.onrender.com/api` y
+volver a desplegar (Vite la incrusta en tiempo de build).
+
+Verificación posterior:
 
 ```powershell
 .\scripts\verificar-despliegue.ps1 -ApiUrl https://servigest-api.onrender.com

@@ -16,6 +16,43 @@ import {
 } from '@servigest/shared';
 
 /**
+ * Opciones de la cookie del refresh token.
+ *
+ * En producción el frontend (Vercel) y la API (Render) viven en dominios
+ * distintos, así que la cookie se envía en peticiones cross-site y necesita
+ * `SameSite=None` (obligatoriamente junto a `Secure`). En local se mantiene
+ * `Lax`, que funciona sin HTTPS. Se puede sobrescribir con COOKIE_SAMESITE.
+ */
+function opcionesCookieRefresco() {
+  const produccion = process.env.NODE_ENV === 'production';
+  const configurado = process.env.COOKIE_SAMESITE?.toLowerCase();
+  const sameSite =
+    configurado === 'strict' || configurado === 'lax' || configurado === 'none'
+      ? configurado
+      : produccion
+        ? 'none'
+        : 'lax';
+
+  return {
+    httpOnly: true,
+    secure: produccion,
+    sameSite,
+    path: '/api/auth',
+    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 días
+  } as const;
+}
+
+/**
+ * Elimina la cookie del refresh token usando los mismos atributos con los
+ * que se creó (si no coinciden, algunos navegadores no la borran).
+ */
+function limpiarCookieRefresco(res: Response): void {
+  const { maxAge, ...opciones } = opcionesCookieRefresco();
+  void maxAge;
+  res.clearCookie('refresh_token', opciones);
+}
+
+/**
  * Representa autenticacion del módulo auth.controller.
  */
 export class ControladorAutenticacion {
@@ -28,13 +65,7 @@ export class ControladorAutenticacion {
       const result = await this.authService.iniciarSesion(validated.email, validated.password);
 
       // Cookie segura para Refresh Token (NFR-SEG-02 / ADR-003)
-      res.cookie('refresh_token', result.refreshToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        path: '/api/auth',
-        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 días
-      });
+      res.cookie('refresh_token', result.refreshToken, opcionesCookieRefresco());
 
       res.status(200).json({
         data: {
@@ -55,13 +86,7 @@ export class ControladorAutenticacion {
       const result = await this.authService.refrescar(rawToken);
 
       // Rotación de cookie
-      res.cookie('refresh_token', result.refreshToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        path: '/api/auth',
-        maxAge: 7 * 24 * 60 * 60 * 1000,
-      });
+      res.cookie('refresh_token', result.refreshToken, opcionesCookieRefresco());
 
       res.status(200).json({
         data: {
@@ -80,7 +105,7 @@ export class ControladorAutenticacion {
       const rawToken = req.cookies?.refresh_token;
       await this.authService.cerrarSesion(rawToken);
 
-      res.clearCookie('refresh_token', { path: '/api/auth' });
+      limpiarCookieRefresco(res);
       res.status(204).send();
     } catch (err) {
       next(err);
@@ -124,7 +149,7 @@ export class ControladorAutenticacion {
         input.currentPassword,
         input.newPassword
       );
-      res.clearCookie('refresh_token', { path: '/api/auth' });
+      limpiarCookieRefresco(res);
       res.status(204).send();
     } catch (err) {
       next(err);

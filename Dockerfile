@@ -1,9 +1,14 @@
 FROM node:20-bookworm-slim AS build
 
 WORKDIR /app
-RUN corepack enable
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends openssl \
+# Corepack descarga pnpm con el fetch de Node, que no respeta el proxy del
+# entorno y falla dentro de Docker. npm sí lo respeta y deja pnpm global.
+ENV NODE_OPTIONS=--dns-result-order=ipv4first
+RUN npm install -g pnpm@12.26.0 --no-audit --no-fund --fetch-retries=5 \
+  && pnpm --version
+# Prisma necesita libssl.so.3, no el binario `openssl`.
+RUN apt-get -o Acquire::Retries=5 update \
+  && apt-get -o Acquire::Retries=5 install -y --no-install-recommends libssl3 \
   && rm -rf /var/lib/apt/lists/*
 
 # El link a packages/shared necesita que el directorio exista antes de instalar.
@@ -24,8 +29,11 @@ FROM node:20-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends openssl \
+# Render no soporta IPv6: preferir IPv4 al resolver el host del pooler de Supabase.
+ENV NODE_OPTIONS=--dns-result-order=ipv4first
+# Prisma necesita libssl.so.3, no el binario `openssl`.
+RUN apt-get -o Acquire::Retries=5 update \
+  && apt-get -o Acquire::Retries=5 install -y --no-install-recommends libssl3 \
   && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --shell /usr/sbin/nologin servigest
 
