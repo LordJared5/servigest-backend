@@ -2,6 +2,7 @@
   "name": "servigest-api",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@12.26.0",
   "main": "dist/main.js",
   "scripts": {
     "dev": "prisma generate && tsx watch src/main.ts",

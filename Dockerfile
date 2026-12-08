@@ -7,7 +7,8 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 # El link a packages/shared necesita que el directorio exista antes de instalar.
-COPY package.json pnpm-lock.yaml ./
+# pnpm-workspace.yaml aporta allowBuilds (Prisma/esbuild) en pnpm 12.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/shared/package.json packages/shared/package.json
 RUN pnpm install --frozen-lockfile
 
@@ -33,8 +34,13 @@ COPY --from=build /app/packages/shared/package.json ./packages/shared/package.js
 COPY --from=build /app/packages/shared/dist ./packages/shared/dist
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/prisma ./prisma
-RUN mkdir -p /app/storage && chown -R servigest:servigest /app
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
+RUN mkdir -p /app/storage \
+  && chmod +x /usr/local/bin/docker-entrypoint.sh \
+  && chown -R servigest:servigest /app
 
 USER servigest
 EXPOSE 3000
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["node", "dist/main.js"]

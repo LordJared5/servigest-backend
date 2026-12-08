@@ -209,8 +209,8 @@ CREATE TABLE IF NOT EXISTS request_assignments (
 );
 
 -- Garantiza solo una asignación VIGENTE por solicitud
-CREATE UNIQUE INDEX IF NOT EXISTS uq_request_assignment_active 
-ON request_assignments (request_id) 
+CREATE UNIQUE INDEX IF NOT EXISTS uq_request_assignment_active
+ON request_assignments (request_id)
 WHERE status = 'VIGENTE';
 
 -- Historial inmutable (Append-Only)
