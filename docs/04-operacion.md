@@ -5,6 +5,7 @@ Visión general de la operación del backend. Para el detalle paso a paso usa:
 - [05 — Instalación](05-instalacion.md) para entornos locales.
 - [06 — Despliegue y CI/CD](06-despliegue-ci-cd.md) para publicación.
 - [07 — Runbook](07-runbook.md) para diagnóstico e incidentes.
+- [10 — Diagramas](10-diagramas.md#3-diagrama-de-despliegue) para ver la topología de producción.
 
 ---
 

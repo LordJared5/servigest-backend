@@ -4,6 +4,9 @@ Las reglas puras viven en `src/domain/` (`state-machine/transitions.ts` y `sla/s
 dependencias de Express ni Prisma. Los servicios las invocan dentro de transacciones para garantizar
 consistencia.
 
+> Los diagramas de flujo del ciclo de vida, del cálculo de SLA y de la asignación están en
+> [10 — Diagramas](10-diagramas.md#5-diagramas-de-flujo--actividad).
+
 ---
 
 ## 1. Roles y alcance

@@ -4,6 +4,8 @@ Este documento describe cómo se publica la API y cómo debería integrarse un p
 integración/entrega continua. La configuración de referencia es **Docker + Render + Supabase**, con
 el frontend en **Vercel**.
 
+> La topología visual está en [10 — Diagramas](10-diagramas.md#3-diagrama-de-despliegue).
+
 ---
 
 ## 1. Arquitectura de despliegue
