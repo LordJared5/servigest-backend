@@ -9,7 +9,8 @@ RUN apt-get update \
 # El link a packages/shared necesita que el directorio exista antes de instalar.
 COPY package.json pnpm-lock.yaml ./
 COPY packages/shared/package.json packages/shared/package.json
-RUN pnpm install --frozen-lockfile
+# pnpm 12 bloquea scripts de build por defecto: autorizar Prisma y esbuild explícitamente.
+RUN pnpm install --frozen-lockfile --allow-build=@prisma/client,@prisma/engines,prisma,esbuild
 
 COPY packages/shared packages/shared
 COPY src src
