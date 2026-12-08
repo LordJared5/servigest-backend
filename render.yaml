@@ -1,30 +1,35 @@
 # ==============================================================================
 # SERVIGEST ECUADOR — API — Blueprint de Render
 # ==============================================================================
-# Repositorio independiente del backend. La base PostgreSQL administrada ya
-# existe (región Virginia) y su cadena externa incluye sslmode=require.
+# La base de datos vive en Supabase. En Render configura DATABASE_URL con la
+# cadena "Session pooler" (puerto 5432, IPv4): Render no soporta IPv6 y la
+# conexión directa db.<ref>.supabase.co no funciona allí.
 #
-# NOTA DE SEGURIDAD: la cadena contiene credenciales de demostración. Rotar la
-# contraseña o cambiar DATABASE_URL por `sync: false` antes de publicar.
+# No guardes credenciales reales en este archivo: usa `sync: false` y pégalas
+# en el dashboard de Render (Environment).
 # ==============================================================================
 
 services:
   - type: web
     name: servigest-api
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
-    # La imagen solo trae node_modules, dist y prisma: se invoca el binario de
-    # Prisma directamente, sin pnpm ni workspace root.
-    preDeployCommand: cd /app && ./node_modules/.bin/prisma migrate deploy
+    # Las migraciones se ejecutan al arrancar el contenedor mediante
+    # docker-entrypoint.sh (funciona también en el plan Free). Si prefieres el
+    # plan pago y migraciones separadas, elimina RUN_MIGRATIONS y usa:
+    #   preDeployCommand: cd /app && ./node_modules/.bin/prisma migrate deploy
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 3000
       - key: DATABASE_URL
-        value: postgresql://servigest_user:QAmDJIEwPnO5NeLQFvGSt7fcuSXJnHGr@dpg-dc2duu7lk1mc739mdfl0-a.virginia-postgres.render.com/servigest?schema=public&sslmode=require
+        sync: false
+      - key: RUN_MIGRATIONS
+        value: "true"
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_ISSUER
