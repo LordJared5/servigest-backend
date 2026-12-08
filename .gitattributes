@@ -1,3 +1,4 @@
-# Los scripts de shell deben conservar finales de línea LF aunque el repo se
-# clone en Windows: un CRLF rompe el shebang dentro del contenedor.
+# Los scripts de shell deben conservar finales de línea LF en Linux aunque el
+# repo se clone en Windows: un CRLF rompe el shebang dentro del contenedor.
+docker-entrypoint.sh text eol=lf
 *.sh text eol=lf
