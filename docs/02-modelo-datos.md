@@ -4,6 +4,9 @@ PostgreSQL 16+, esquema `public`, extensiones `uuid-ossp` (UUID v4) y `citext` (
 mayúsculas). El esquema Prisma está en `prisma/schema.prisma`; los SQL canónicos (extensiones, roles,
 estados y datos demo) en `database/01-init-schema.sql` y `database/02-seed-data.sql`.
 
+> El diagrama entidad-relación completo está en
+> [10 — Diagramas](10-diagramas.md#7-diagrama-entidad-relación).
+
 Convenciones:
 
 - Nombres de tabla y columna en `snake_case`; Prisma los mapea desde `camelCase`.

@@ -1,0 +1,76 @@
+<mxfile host="65bd71144e">
+    <diagram id="17-clases-solicitudes" name="17-clases-solicitudes">
+        <mxGraphModel dx="1392" dy="855" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="730" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="c20" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1a1a1a;" value="ServiGest Ecuador — Clases del módulo de solicitudes" vertex="1">
+                    <mxGeometry height="30" width="1200" x="20" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="ctrl" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" value="&lt;b&gt;ControladorSolicitudes&lt;/b&gt;&lt;hr style=&quot;margin:2px 0;border-color:#999&quot;&gt;+crear()&lt;br&gt;+listar()&lt;br&gt;+detalle()&lt;br&gt;+editar()&lt;br&gt;+cambiarEstado()&lt;br&gt;+asignar()&lt;br&gt;+reabrir()&lt;br&gt;+historial()" vertex="1">
+                    <mxGeometry height="190" width="260" x="60" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" value="&lt;b&gt;ServicioSolicitudes&lt;/b&gt;&lt;hr style=&quot;margin:2px 0;border-color:#999&quot;&gt;-repository&lt;br&gt;+crearSolicitud()&lt;br&gt;+listarSolicitudes()&lt;br&gt;+obtenerDetalle()&lt;br&gt;+editarSolicitud()&lt;br&gt;+cambiarEstado()&lt;br&gt;+asignarTecnico()&lt;br&gt;+reabrirSolicitud()" vertex="1">
+                    <mxGeometry height="200" width="280" x="380" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="irepo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" value="&lt;b&gt;«interface»&lt;br&gt;IRepositorioSolicitudes&lt;/b&gt;&lt;hr style=&quot;margin:2px 0;border-color:#999&quot;&gt;+transaction()&lt;br&gt;+bloquearSolicitudPorId()&lt;br&gt;+crearSolicitud()&lt;br&gt;+actualizarSolicitud()&lt;br&gt;+crearHistorial()&lt;br&gt;+buscarAsignacionActiva()&lt;br&gt;+crearAsignacion()&lt;br&gt;+cerrarAsignacion()" vertex="1">
+                    <mxGeometry height="200" width="300" x="720" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="repo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" value="&lt;b&gt;RepositorioSolicitudesPrisma&lt;/b&gt;&lt;hr style=&quot;margin:2px 0;border-color:#999&quot;&gt;-prisma" vertex="1">
+                    <mxGeometry height="90" width="280" x="1080" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="prisma" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" value="&lt;b&gt;PrismaClient&lt;/b&gt;&lt;hr style=&quot;margin:2px 0;border-color:#999&quot;&gt;" vertex="1">
+                    <mxGeometry height="60" width="280" x="1080" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="sla" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" value="&lt;b&gt;MotorSla&lt;/b&gt;&lt;hr style=&quot;margin:2px 0;border-color:#999&quot;&gt;+calcularFechaVencimiento()&lt;br&gt;+calcularMinutosLaborablesEntre()" vertex="1">
+                    <mxGeometry height="100" width="260" x="300" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="trans" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" value="&lt;b&gt;Transiciones&lt;/b&gt;&lt;hr style=&quot;margin:2px 0;border-color:#999&quot;&gt;+TRANSICIONES&lt;br&gt;+validarTransicion()" vertex="1">
+                    <mxGeometry height="100" width="260" x="580" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="err" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" value="&lt;b&gt;ErrorDominio&lt;/b&gt;&lt;hr style=&quot;margin:2px 0;border-color:#999&quot;&gt;+codigo&lt;br&gt;+httpStatus&lt;br&gt;+mensaje" vertex="1">
+                    <mxGeometry height="110" width="260" x="860" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="e21" edge="1" parent="1" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="svc" value="usa">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e22" edge="1" parent="1" source="svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" target="irepo" value="depende">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e23" edge="1" parent="1" source="repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#666666;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;exitX=0;exitY=0.3;entryX=1;entryY=0.3;" target="irepo" value="implementa">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e24" edge="1" parent="1" source="repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="prisma" value="usa">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e25" edge="1" parent="1" source="svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sla" value="calcula SLA">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="520" y="370"/>
+                            <mxPoint x="430" y="370"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e26" edge="1" parent="1" source="svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="trans" value="valida estados">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="520" y="380"/>
+                            <mxPoint x="710" y="380"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e27" edge="1" parent="1" source="svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#666666;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.9;entryX=0.5;entryY=0;" target="err" value="lanza">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="660" y="350"/>
+                            <mxPoint x="990" y="350"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="c28" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="El resto de módulos repite el mismo patrón &lt;b&gt;controller → service → repository&lt;/b&gt;. Las dependencias apuntan a interfaces, no a Prisma." vertex="1">
+                    <mxGeometry height="70" width="650" x="680" y="620" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -4,6 +4,9 @@ Referencia de la API REST de ServiGest Ecuador. Base en desarrollo: `http://loca
 Documento OpenAPI en `/api/openapi.json`; Swagger UI en `/api/docs` (solo fuera de producción).
 Health check: `/api/health`.
 
+> Los diagramas de secuencia de login, registro de solicitud, asignación y cierre están en
+> [10 — Diagramas](10-diagramas.md#4-diagramas-de-secuencia).
+
 > Este documento describe el comportamiento real de los controladores y rutas del repositorio.
 > El documento OpenAPI es un resumen de apoyo; si hay discrepancia, manda el código.
 

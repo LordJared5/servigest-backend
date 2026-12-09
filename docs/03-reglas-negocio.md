@@ -4,6 +4,9 @@ Las reglas puras viven en `src/domain/` (`state-machine/transitions.ts` y `sla/s
 dependencias de Express ni Prisma. Los servicios las invocan dentro de transacciones para garantizar
 consistencia.
 
+> Los diagramas de flujo del ciclo de vida, del cálculo de SLA y de la asignación están en
+> [10 — Diagramas](10-diagramas.md#5-diagramas-de-flujo--actividad).
+
 ---
 
 ## 1. Roles y alcance
@@ -23,25 +26,10 @@ existencia del recurso.
 
 ## 2. Máquina de estados
 
-```mermaid
-stateDiagram-v2
-    [*] --> REGISTRADA: crear
-    REGISTRADA --> APROBADA: aprobar
-    REGISTRADA --> CANCELADA: cancelar
-    APROBADA --> ASIGNADA: asignar
-    APROBADA --> CANCELADA: cancelar
-    ASIGNADA --> EN_PROCESO: iniciar
-    ASIGNADA --> PENDIENTE_INFO: solicitar_info
-    ASIGNADA --> CANCELADA: cancelar
-    EN_PROCESO --> PENDIENTE_INFO: solicitar_info
-    EN_PROCESO --> RESUELTA: resolver
-    EN_PROCESO --> CANCELADA: cancelar
-    PENDIENTE_INFO --> EN_PROCESO: reanudar
-    PENDIENTE_INFO --> CANCELADA: cancelar
-    RESUELTA --> CERRADA: cerrar
-    RESUELTA --> EN_PROCESO: reabrir_trabajo
-    CERRADA --> APROBADA: reapertura
-```
+El recorrido completo, incluidas cancelaciones, pausas y reaperturas, está en
+[`diagramas/12-flujo-ciclo-vida.drawio`](diagramas/12-flujo-ciclo-vida.drawio) (ver
+[10 — Diagramas](10-diagramas.md#51-ciclo-de-vida-de-una-solicitud)). La tabla siguiente es la
+referencia normativa de las transiciones permitidas.
 
 ### 2.1 Tabla de transiciones
 
