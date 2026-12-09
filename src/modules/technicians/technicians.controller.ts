@@ -126,6 +126,16 @@ export class ControladorTecnicos {
     }
   };
 
+  public activar = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    // Bloque con manejo controlado de errores.
+    try {
+      await this.service.activar(req.params.id);
+      res.status(204).send();
+    } catch (err) {
+      next(err);
+    }
+  };
+
   public load = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     // Bloque con manejo controlado de errores.
     try {

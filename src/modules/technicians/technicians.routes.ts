@@ -29,6 +29,7 @@ export function crearRutasTecnicos(techniciansService?: ServicioTecnicos): Route
   router.get('/:id', autorizar('ADMIN', 'COORDINADOR', 'TECNICO'), controller.obtenerPorId);
   router.patch('/:id', autorizar('ADMIN'), controller.actualizar);
   router.delete('/:id', autorizar('ADMIN'), controller.desactivar);
+  router.patch('/:id/activar', autorizar('ADMIN'), controller.activar);
   router.get('/:id/carga', autorizar('ADMIN', 'COORDINADOR', 'TECNICO'), controller.load);
   router.put(
     '/:id/especialidades',

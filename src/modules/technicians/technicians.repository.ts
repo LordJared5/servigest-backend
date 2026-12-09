@@ -316,6 +316,24 @@ export class RepositorioTecnicosPrisma implements IRepositorioTecnicos {
       });
     });
   }
+
+  /**
+   * Reactiva en technicians.repository.
+   * @param id - Valor de id.
+   */
+  public async activar(id: string): Promise<void> {
+    await this.client.$transaction(async (tx) => {
+      const technician = await tx.technician.update({
+        where: { id },
+        data: { availability: 'DISPONIBLE' },
+        select: { userId: true },
+      });
+      await tx.user.update({
+        where: { id: technician.userId },
+        data: { status: 'ACTIVO' },
+      });
+    });
+  }
 }
 
 /**
@@ -550,6 +568,20 @@ export class RepositorioTecnicosMemoria implements IRepositorioTecnicos {
     const user = this.users.get(technician.userId);
     // Condición: user.
     if (user) user.status = 'INACTIVO';
+  }
+
+  /**
+   * Reactiva en technicians.repository.
+   * @param id - Valor de id.
+   */
+  public async activar(id: string): Promise<void> {
+    const technician = this.technicians.get(id);
+    // Condición: !technician.
+    if (!technician) throw new Error('TECNICO_NO_ENCONTRADO');
+    technician.availability = 'DISPONIBLE';
+    const user = this.users.get(technician.userId);
+    // Condición: user.
+    if (user) user.status = 'ACTIVO';
   }
 
   /**

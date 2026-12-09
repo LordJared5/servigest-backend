@@ -142,6 +142,11 @@ export interface IRepositorioTecnicos {
    * @param id - Valor de id.
    */
   desactivar(id: string): Promise<void>;
+  /**
+   * Reactiva en technicians.service.
+   * @param id - Valor de id.
+   */
+  activar(id: string): Promise<void>;
 }
 
 /**
@@ -286,6 +291,15 @@ export class ServicioTecnicos {
   public async desactivar(id: string): Promise<void> {
     await this.obtenerPorId(id);
     await this.repository.desactivar(id);
+  }
+
+  /**
+   * Reactiva al técnico y a su usuario.
+   * @param id - Valor de id.
+   */
+  public async activar(id: string): Promise<void> {
+    await this.obtenerPorId(id);
+    await this.repository.activar(id);
   }
 
   /**
