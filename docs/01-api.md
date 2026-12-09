@@ -16,7 +16,7 @@ Health check: `/api/health`.
 
 ### 1.1 Formato de respuesta
 
-Las respuestas exitosas usan un sobre `data` y, en listados, un bloque `meta`:
+Las respuestas exitosas usan un sobre `data` y, en listado, un bloque `meta`:
 
 ```json
 {
