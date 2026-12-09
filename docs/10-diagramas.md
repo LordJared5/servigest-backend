@@ -34,7 +34,7 @@ capas o flujos, actualiza el `.drawio` correspondiente.
 | 12 | Ciclo de vida de una solicitud | Flujo / actividad | [`12-flujo-ciclo-vida.drawio`](diagramas/12-flujo-ciclo-vida.drawio) |
 | 13 | Cálculo del SLA en horas laborables | Flujo / actividad | [`13-flujo-sla.drawio`](diagramas/13-flujo-sla.drawio) |
 | 14 | Decisión de asignación de técnico | Flujo / actividad | [`14-flujo-asignacion.drawio`](diagramas/14-flujo-asignacion.drawio) |
-| 15 | Casos de uso por actor | Casos de uso | [`15-casos-uso.drawio`](diagramas/15-casos-uso.drawio) |
+| 15 | Casos de uso por actor | Casos de uso | [`15a-cliente`](diagramas/15a-casos-uso-cliente.drawio) · [`15b-tecnico`](diagramas/15b-casos-uso-tecnico.drawio) · [`15c-coordinador`](diagramas/15c-casos-uso-coordinador.drawio) · [`15d-administrador`](diagramas/15d-casos-uso-administrador.drawio) |
 | 16 | Entidad-relación | ER | [`16-modelo-er.drawio`](diagramas/16-modelo-er.drawio) |
 | 17 | Clases del módulo de solicitudes | Clases | [`17-clases-solicitudes.drawio`](diagramas/17-clases-solicitudes.drawio) |
 | 18 | Componentes por capa | Componentes | [`18-componentes-por-capa.drawio`](diagramas/18-componentes-por-capa.drawio) |
@@ -166,7 +166,12 @@ excluidos): días no laborables, almuerzo, bloques consumidos y pausa/reanudaci�
 
 ## 6. Diagrama de casos de uso
 
-[`diagramas/15-casos-uso.drawio`](diagramas/15-casos-uso.drawio)
+El diagrama se separó por actor para mantener cada vista limpia y sin cruces:
+
+- [`diagramas/15a-casos-uso-cliente.drawio`](diagramas/15a-casos-uso-cliente.drawio)
+- [`diagramas/15b-casos-uso-tecnico.drawio`](diagramas/15b-casos-uso-tecnico.drawio)
+- [`diagramas/15c-casos-uso-coordinador.drawio`](diagramas/15c-casos-uso-coordinador.drawio)
+- [`diagramas/15d-casos-uso-administrador.drawio`](diagramas/15d-casos-uso-administrador.drawio)
 
 Resumen de capacidades por actor. «Autenticarse» y «recibir notificaciones» aplican a todos los
 roles.
